@@ -34,24 +34,50 @@ cd ~/dotfiles
 
 Before running i3 with these configurations, ensure the following dependencies are installed on your Linux machine:
 
-### System Packages
-Depending on your Linux distribution, install `i3`, `i3status`, and `python3`:
+### Core System Packages
+Depending on your Linux distribution, install `i3`, `i3status`, `rofi` (application launcher & power menu), `xrandr` (multi-monitor layout setup), and `python3`:
 
 - **Arch Linux:**
   ```bash
-  sudo pacman -S i3-wm i3status python
+  sudo pacman -S i3-wm i3status rofi xorg-xrandr python
   ```
 - **Ubuntu/Debian:**
   ```bash
   sudo apt update
-  sudo apt install i3 i3status python3
+  sudo apt install i3 i3status rofi x11-xserver-utils python3
   ```
 
 ### Python Dependencies
-The i3 configuration utilizes a custom script (`smart_workspace.py`) to manage multi-monitor workspace layout offsets dynamically. It requires the `i3ipc` library:
+The i3 configuration utilizes a custom script (`.config/i3/smart_workspace.py`) to manage multi-monitor workspace layout offsets dynamically. It requires the `i3ipc` library:
 
 ```bash
 # Install via pip
 pip install i3ipc
 ```
 *(Or install via your package manager if preferred, e.g., `sudo apt install python3-i3ipc` or `sudo pacman -S python-i3ipc`)*
+
+### Optional & Feature Dependencies
+The `.config/i3/config` file integrates several utilities for screenshots, audio, screen locking, autostarting services, and theming. Install the packages corresponding to the features you want to use:
+
+| Feature / Purpose | Commands / Config Used | Arch Linux Package(s) | Ubuntu / Debian Package(s) |
+| :--- | :--- | :--- | :--- |
+| **Screenshots to Clipboard** (`Print` / `$mod+Print`) | `maim`, `xclip` | `maim xclip` | `maim xclip` |
+| **Screen Locking** (on suspend/idle) | `xss-lock`, `i3lock` | `xss-lock i3lock` | `xss-lock i3lock` |
+| **Volume / Mic Media Keys** (`XF86Audio*`) | `pactl`, `killall` | `libpulse psmisc` | `pulseaudio-utils psmisc` |
+| **Network System Tray Applet** | `nm-applet` | `network-manager-applet` | `network-manager-gnome` |
+| **Secret / Keyring Daemon** | `gnome-keyring-daemon` | `gnome-keyring` | `gnome-keyring` |
+| **XDG `.desktop` Autostart** | `dex` | `dex` | `dex` |
+| **X11 Cursor & DPMS Utilities** | `xsetroot`, `xset` | `xorg-xsetroot xorg-xset` | `x11-xserver-utils` |
+| **Window & Bar Font** | `DejaVu Sans Mono` | `ttf-dejavu` | `fonts-dejavu-core` |
+| **Cursor Theme Settings** | `gsettings`, `Yaru` cursor theme | `glib2 gsettings-desktop-schemas` *(+ `yaru-icon-theme` via AUR)* | `libglib2.0-bin gsettings-desktop-schemas yaru-theme-icon` |
+
+#### Install all optional dependencies at once:
+
+- **Arch Linux:**
+  ```bash
+  sudo pacman -S maim xclip xss-lock i3lock libpulse psmisc network-manager-applet gnome-keyring dex xorg-xsetroot xorg-xset ttf-dejavu glib2 gsettings-desktop-schemas
+  ```
+- **Ubuntu/Debian:**
+  ```bash
+  sudo apt install maim xclip xss-lock i3lock pulseaudio-utils psmisc network-manager-gnome gnome-keyring dex x11-xserver-utils fonts-dejavu-core libglib2.0-bin gsettings-desktop-schemas yaru-theme-icon
+  ```

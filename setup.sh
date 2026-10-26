@@ -134,11 +134,63 @@ workspace \$ws19 output \$top_monitor
 workspace \$ws20 output \$top_monitor
 EOF
 
-# Verify Python dependency
-if ! command -v python3 &>/dev/null; then
-    echo "⚠ Warning: python3 is not installed. smart_workspace.py will not work."
-elif ! python3 -c "import i3ipc" &>/dev/null; then
+echo "========================================="
+echo " Checking Dependencies"
+echo "========================================="
+
+MISSING_DEPS=0
+
+REQUIRED_CMDS=(
+    "i3"
+    "i3status"
+    "rofi"
+    "xrandr"
+    "python3"
+    "maim"
+    "xclip"
+    "xss-lock"
+    "i3lock"
+    "pactl"
+    "killall"
+    "nm-applet"
+    "gnome-keyring-daemon"
+    "dex"
+    "xsetroot"
+    "xset"
+    "gsettings"
+)
+
+for cmd in "${REQUIRED_CMDS[@]}"; do
+    if ! command -v "$cmd" &>/dev/null; then
+        echo "⚠ Warning: '$cmd' is not installed."
+        MISSING_DEPS=1
+    fi
+done
+
+# Verify Python i3ipc dependency
+if command -v python3 &>/dev/null && ! python3 -c "import i3ipc" &>/dev/null; then
     echo "⚠ Warning: python3 library 'i3ipc' is not installed. Please install it with your package manager or 'pip install i3ipc'."
+    MISSING_DEPS=1
+fi
+
+# Verify DejaVu Sans Mono font
+if command -v fc-list &>/dev/null; then
+    if ! grep -qi "DejaVu Sans Mono" <<< "$(fc-list : family 2>/dev/null)"; then
+        echo "⚠ Warning: Font 'DejaVu Sans Mono' is not installed."
+        MISSING_DEPS=1
+    fi
+fi
+
+# Verify Yaru cursor theme
+if [ ! -d "/usr/share/icons/Yaru" ] && [ ! -d "$HOME/.icons/Yaru" ] && [ ! -d "$HOME/.local/share/icons/Yaru" ]; then
+    echo "⚠ Warning: Cursor theme 'Yaru' is not installed."
+    MISSING_DEPS=1
+fi
+
+if [ "$MISSING_DEPS" -eq 0 ]; then
+    echo "  ✔ All dependencies are installed!"
+else
+    echo "  ℹ See README.md for package installation instructions."
 fi
 
 echo "========================================="
