@@ -40,8 +40,10 @@ exec --no-startup-id nm-applet
 # exec --no-startup-id blueman-applet
 # exec --no-startup-id xfce4-power-manager
 
-# Set cursor size at startup
-exec_always --no-startup-id xsetroot -cursor_name left_ptr
+# Cursor theme/size. Keep in sync with ~/.Xresources, ~/.icons/default/index.theme
+# and ~/.config/gtk-{3,4}.0/settings.ini so every toolkit uses the same cursor.
+# xrdb must load before xsetroot so the root window picks up the Xcursor settings.
+exec_always --no-startup-id sh -c 'xrdb -merge ~/.Xresources; xsetroot -cursor_name left_ptr'
 set $cursor_size 24
 exec_always --no-startup-id gsettings set org.gnome.desktop.interface cursor-theme 'Yaru'
 exec_always --no-startup-id gsettings set org.gnome.desktop.interface cursor-size $cursor_size

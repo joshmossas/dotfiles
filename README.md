@@ -5,6 +5,7 @@ A centralized repository for managing and deploying configuration files on a new
 ## Structure
 - `.config/i3/`: Configurations for the i3 window manager, including a custom multi-monitor workspace script.
 - `.config/i3status/`: Configuration for the i3status status bar.
+- `.Xresources`, `.icons/default/index.theme`, `.config/gtk-{3,4}.0/settings.ini`: Cursor theme (Yaru) and size (24). Without a GNOME settings daemon, each toolkit reads the cursor from a different place, so the same values are set in all of them. To change the size, update every file plus `$cursor_size` in the i3 config.
 - `setup.sh`: A helper bash script to automatically and safely symlink configuration directories into your `$HOME/.config` folder.
 
 ## Installation / Setup
@@ -67,7 +68,7 @@ The `.config/i3/config` file integrates several utilities for screenshots, audio
 | **Network System Tray Applet** | `nm-applet` | `network-manager-applet` | `network-manager-gnome` |
 | **Secret / Keyring Daemon** | `gnome-keyring-daemon` | `gnome-keyring` | `gnome-keyring` |
 | **XDG `.desktop` Autostart** | `dex` | `dex` | `dex` |
-| **X11 Cursor & DPMS Utilities** | `xsetroot`, `xset` | `xorg-xsetroot xorg-xset` | `x11-xserver-utils` |
+| **X11 Cursor & DPMS Utilities** | `xsetroot`, `xset`, `xrdb` | `xorg-xsetroot xorg-xset xorg-xrdb` | `x11-xserver-utils` |
 | **Window & Bar Font** | `DejaVu Sans Mono` | `ttf-dejavu` | `fonts-dejavu-core` |
 | **Cursor Theme Settings** | `gsettings`, `Yaru` cursor theme | `glib2 gsettings-desktop-schemas` *(+ `yaru-icon-theme` via AUR)* | `libglib2.0-bin gsettings-desktop-schemas yaru-theme-icon` |
 
@@ -75,7 +76,7 @@ The `.config/i3/config` file integrates several utilities for screenshots, audio
 
 - **Arch Linux:**
   ```bash
-  sudo pacman -S maim xclip xss-lock i3lock libpulse psmisc network-manager-applet gnome-keyring dex xorg-xsetroot xorg-xset ttf-dejavu glib2 gsettings-desktop-schemas
+  sudo pacman -S maim xclip xss-lock i3lock libpulse psmisc network-manager-applet gnome-keyring dex xorg-xsetroot xorg-xset xorg-xrdb ttf-dejavu glib2 gsettings-desktop-schemas
   ```
 - **Ubuntu/Debian:**
   ```bash

@@ -1,0 +1,4 @@
+! Cursor theme/size for X11 apps (Xlib/libXcursor, Qt, Electron, root window).
+! Keep in sync with .config/gtk-*/settings.ini and $cursor_size in .config/i3/config.
+Xcursor.theme: Yaru
+Xcursor.size: 24

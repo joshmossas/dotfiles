@@ -18,6 +18,12 @@ LINKS=(
     ".config/i3status:.config/i3status"
     ".bashrc:.bashrc"
     ".prettierrc:.prettierrc"
+    # Cursor theme/size (consistent across X11, Qt, Electron and GTK apps).
+    # GTK files are linked individually so other files in those dirs are kept.
+    ".Xresources:.Xresources"
+    ".icons/default/index.theme:.icons/default/index.theme"
+    ".config/gtk-3.0/settings.ini:.config/gtk-3.0/settings.ini"
+    ".config/gtk-4.0/settings.ini:.config/gtk-4.0/settings.ini"
 )
 
 for entry in "${LINKS[@]}"; do
@@ -157,6 +163,7 @@ REQUIRED_CMDS=(
     "dex"
     "xsetroot"
     "xset"
+    "xrdb"
     "gsettings"
 )
 

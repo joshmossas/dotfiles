@@ -1,0 +1,5 @@
+# Fallback cursor theme for apps that ignore Xresources/GTK settings.
+[Icon Theme]
+Name=Default
+Comment=Default cursor theme
+Inherits=Yaru
