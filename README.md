@@ -6,7 +6,7 @@ A centralized repository for managing and deploying configuration files on a new
 - `.config/i3/`: Configurations for the i3 window manager, including a custom multi-monitor workspace script.
 - `.config/i3status/`: Configuration for the i3status status bar.
 - `.Xresources`, `.icons/default/index.theme`, `.config/gtk-{3,4}.0/settings.ini`: Cursor theme (Yaru) and size (24). Without a GNOME settings daemon, each toolkit reads the cursor from a different place, so the same values are set in all of them. To change the size, update every file plus `$cursor_size` in the i3 config.
-- `setup.sh`: A helper bash script to automatically and safely symlink configuration directories into your `$HOME/.config` folder.
+- `setup.sh`: A helper bash script to automatically symlink configuration directories into your `$HOME/.config` folder.
 
 ## Installation / Setup
 
@@ -27,7 +27,7 @@ cd ~/dotfiles
 1. Automatically creates any necessary parent directories in your `$HOME` folder.
 2. Symlinks both nested configurations (e.g., `.config/i3`) and home-root configurations (e.g., `.bashrc`, `.prettierrc`) to their respective destinations.
 3. Gracefully skips any configurations listed in the script that do not yet exist in your repository.
-4. Safely backs up any existing directory, file, or conflicting symlink pointing elsewhere with a `.backup` suffix (e.g., `~/.config/i3.backup` or `~/.bashrc.backup`) to prevent any data loss.
+4. Replaces any existing file, directory, or symlink at each destination **without making a backup**. If you have existing configuration you want to keep, copy it elsewhere before running the script.
 
 ---
 
