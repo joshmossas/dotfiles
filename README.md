@@ -62,6 +62,7 @@ The `.config/i3/config` file integrates several utilities for screenshots, audio
 
 | Feature / Purpose | Commands / Config Used | Arch Linux Package(s) | Ubuntu / Debian Package(s) |
 | :--- | :--- | :--- | :--- |
+| **Terminal** (`$mod+Return`) | `ptyxis` | `ptyxis` | `ptyxis` |
 | **Screenshots to Clipboard** (`Print` / `$mod+Print`) | `maim`, `xclip` | `maim xclip` | `maim xclip` |
 | **Screen Locking** (on suspend/idle) | `xss-lock`, `i3lock` | `xss-lock i3lock` | `xss-lock i3lock` |
 | **Volume / Mic Media Keys** (`XF86Audio*`) | `pactl`, `killall` | `libpulse psmisc` | `pulseaudio-utils psmisc` |
@@ -76,9 +77,9 @@ The `.config/i3/config` file integrates several utilities for screenshots, audio
 
 - **Arch Linux:**
   ```bash
-  sudo pacman -S maim xclip xss-lock i3lock libpulse psmisc network-manager-applet gnome-keyring dex xorg-xsetroot xorg-xset xorg-xrdb ttf-dejavu glib2 gsettings-desktop-schemas
+  sudo pacman -S ptyxis maim xclip xss-lock i3lock libpulse psmisc network-manager-applet gnome-keyring dex xorg-xsetroot xorg-xset xorg-xrdb ttf-dejavu glib2 gsettings-desktop-schemas
   ```
 - **Ubuntu/Debian:**
   ```bash
-  sudo apt install maim xclip xss-lock i3lock pulseaudio-utils psmisc network-manager-gnome gnome-keyring dex x11-xserver-utils fonts-dejavu-core libglib2.0-bin gsettings-desktop-schemas yaru-theme-icon
+  sudo apt install ptyxis maim xclip xss-lock i3lock pulseaudio-utils psmisc network-manager-gnome gnome-keyring dex x11-xserver-utils fonts-dejavu-core libglib2.0-bin gsettings-desktop-schemas yaru-theme-icon
   ```
