@@ -150,6 +150,7 @@ REQUIRED_CMDS=(
     "i3"
     "i3status"
     "rofi"
+    "ptyxis"
     "xrandr"
     "python3"
     "maim"
